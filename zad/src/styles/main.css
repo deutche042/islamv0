@@ -1,0 +1,753 @@
+/**
+ * زاد المسلم - Main Styles
+ * Zad Muslim - Comprehensive Islamic App
+ * 
+ * Main stylesheet with CSS variables, themes, and core styles
+ */
+
+/* ============================================
+   CSS VARIABLES & THEME SYSTEM
+   ============================================ */
+:root {
+  /* الألوان الأساسية - Primary Colors */
+  --primary: #0d4f3c;
+  --primary-l: #1a7a5a;
+  --primary-d: #082e24;
+
+  /* Accent Colors */
+  --accent: #c5a028;
+  --accent-l: #e8c84a;
+
+  /* Background Colors */
+  --bg: #fdf8f0;
+  --bg-card: #fffef9;
+  --bg-el: #faf5ec;
+
+  /* Text Colors */
+  --txt: #1c1e21;
+  --txt2: #65676b;
+  --txt3: #8a8d91;
+
+  /* Border Colors */
+  --brd: #e4e6eb;
+  --brd-l: #f0f2f5;
+
+  /* Status Colors */
+  --ok: #31a24c;
+  --warn: #f7b928;
+  --err: #e41e3f;
+
+  /* Shadows */
+  --sh-s: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --sh-m: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --sh-l: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Fonts - Local Reem Kufi first, then Google Fonts fallback */
+  --ff: "Cairo", sans-serif;
+  --fq: "Amiri Quran", "Amiri", serif;
+  --fh: "Reem Kufi", "Reem Kufi Local", sans-serif;
+
+  /* Sizes & Shapes */
+  --r: 16px;
+  --r-sm: 12px;
+  --r-lg: 24px;
+
+  --icon-size: 44px;
+  --icon-radius: 12px;
+  --icon-font: 1.2rem;
+
+  --tab-radius: 20px;
+  --tab-style: pill;
+
+  --card-radius: 16px;
+  --card-shadow: var(--sh-s);
+
+  --btn-radius: 14px;
+  --btn-shadow: none;
+
+  /* Transitions */
+  --tr: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Safe Area */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================
+   ISLAMIC ELEGANT STYLE (Single Theme)
+   ============================================ */
+:root {
+  --r: 24px;
+  --r-sm: 16px;
+  --r-lg: 32px;
+  --icon-size: 50px;
+  --icon-radius: 16px;
+  --icon-font: 1.3rem;
+  --tab-radius: 25px;
+  --card-radius: 24px;
+  --btn-radius: 18px;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+[data-theme="dark"] {
+  --primary: #2ba07a;
+  --primary-l: #3dca9a;
+  --primary-d: #1a7a5a;
+  --bg: #0a0a0a;
+  --bg-card: #161616;
+  --bg-el: #1c1c1c;
+  --txt: #e4e6eb;
+  --txt2: #b0b3b8;
+  --txt3: #8a8d91;
+  --brd: #2d2d2d;
+  --brd-l: #1c1c1c;
+  --sh-s: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --sh-m: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --sh-l: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ff);
+  background: var(--bg);
+  color: var(--txt);
+  display: flex;
+  flex-direction: column;
+  transition: var(--tr);
+  -webkit-font-smoothing: antialiased;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brd);
+  border-radius: 10px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-el));
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  height: 60px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--accent),
+    var(--primary-l)
+  );
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brd), transparent);
+}
+
+/* Islamic geometric pattern overlay */
+header .brand::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 160, 40, 0.03) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fh);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+  position: relative;
+  z-index: 2;
+}
+
+.brand-icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: linear-gradient(145deg, var(--primary), var(--primary-l));
+  border-radius: var(--btn-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: var(--icon-font);
+  box-shadow: 0 4px 15px rgba(13, 79, 60, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-icon::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: iconShine 3s ease-in-out infinite;
+}
+
+@keyframes iconShine {
+  0%,
+  100% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  50% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+.h-actions {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.h-btn {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: var(--btn-radius);
+  background: var(--bg);
+  border: none;
+  color: var(--txt2);
+  font-size: var(--icon-font);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.h-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 79, 60, 0.15);
+  color: var(--primary);
+}
+
+.h-btn:active {
+  transform: scale(0.92);
+}
+
+.h-btn.settings-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 79, 60, 0.1),
+    rgba(197, 160, 40, 0.1)
+  );
+  color: var(--primary);
+}
+
+.h-btn.settings-btn:hover {
+  background: linear-gradient(135deg, var(--primary), var(--primary-l));
+  color: #fff;
+}
+
+/* ============================================
+   SECTION HEADER WITH BACK BUTTON
+   ============================================ */
+.section-header {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+.section-header.show {
+  display: flex;
+}
+
+.back-btn {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: var(--btn-radius);
+  background: linear-gradient(135deg, var(--primary), var(--primary-l));
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(13, 79, 60, 0.3);
+}
+
+.back-btn:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(13, 79, 60, 0.4);
+}
+
+.back-btn:active {
+  transform: scale(0.92);
+}
+
+.section-title-text {
+  font-family: var(--fh);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+#mc {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px;
+  padding-bottom: calc(80px + var(--safe-b));
+  scroll-behavior: smooth;
+}
+
+.vs {
+  display: none;
+  animation: pageIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vs.act {
+  display: block;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.cd {
+  background: var(--bg-card);
+  border-radius: var(--r);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--sh-s);
+  border: 1px solid var(--brd-l);
+}
+
+.cd-t {
+  font-family: var(--fh);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================
+   GRID & MENU ITEMS
+   ============================================ */
+.gm {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mi {
+  background: var(--bg-card);
+  border-radius: var(--card-radius);
+  padding: 16px 10px;
+  text-align: center;
+  border: 1px solid var(--brd-l);
+  cursor: pointer;
+  transition: var(--tr);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mi:active {
+  transform: scale(0.95);
+}
+
+.mi-ic {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: var(--icon-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--icon-font);
+}
+
+.mi span {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   SEARCH
+   ============================================ */
+.sb {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.sb input {
+  width: 100%;
+  padding: 12px 18px 12px 44px;
+  border: 2px solid var(--brd);
+  border-radius: var(--r);
+  background: var(--bg-card);
+  color: var(--txt);
+  font-family: var(--ff);
+  font-size: 0.9rem;
+  transition: var(--tr);
+}
+
+.sb input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 79, 60, 0.1);
+}
+
+.sb i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--txt3);
+}
+
+/* ============================================
+   SURAH LIST
+   ============================================ */
+.sl {
+  list-style: none;
+}
+
+.si {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--brd-l);
+  cursor: pointer;
+  transition: var(--tr);
+}
+
+.si:active {
+  background: rgba(13, 79, 60, 0.06);
+}
+
+.sn {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-l));
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #fff;
+  font-weight: 700;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.s-info {
+  flex: 1;
+}
+
+.s-name {
+  font-family: var(--fh);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 1px;
+}
+
+.s-meta {
+  font-size: 0.75rem;
+  color: var(--txt2);
+}
+
+.s-bk {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  padding: 8px 16px;
+  border-radius: var(--tab-radius);
+  border: 1.5px solid var(--brd);
+  background: var(--bg-card);
+  color: var(--txt2);
+  font-family: var(--ff);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--tr);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab.act {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.fg {
+  margin-bottom: 14px;
+}
+
+.fl {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.fh {
+  font-size: 0.75rem;
+  color: var(--txt3);
+  margin-top: 3px;
+}
+
+.fi {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--brd);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--ff);
+  font-size: 0.95rem;
+  transition: var(--tr);
+}
+
+.fi:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 79, 60, 0.1);
+  background: var(--bg-card);
+}
+
+/* ============================================
+   SECTION TITLE
+   ============================================ */
+.st {
+  font-family: var(--fh);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 18px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brd);
+  margin-right: 8px;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-1 {
+  margin-top: 8px;
+}
+.mt-2 {
+  margin-top: 16px;
+}
+.mt-3 {
+  margin-top: 24px;
+}
+.mb-1 {
+  margin-bottom: 8px;
+}
+.mb-2 {
+  margin-bottom: 16px;
+}
+.mb-3 {
+  margin-bottom: 24px;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
